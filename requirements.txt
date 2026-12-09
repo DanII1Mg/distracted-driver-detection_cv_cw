@@ -1,0 +1,13 @@
+# Install a compatible torch/torchvision pair first (see README and Dockerfiles).
+torch>=2.4,<3
+torchvision>=0.19,<1
+numpy>=1.26,<3
+pandas>=2.2,<4
+Pillow>=10.4,<13
+scikit-learn>=1.5,<2
+PyYAML>=6,<7
+tqdm>=4.66,<5
+matplotlib>=3.9,<4
+seaborn>=0.13,<1
+clearml>=1.16,<3
+kaggle>=1.7,<3

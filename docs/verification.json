@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-09",
+  "full_training_executed": false,
+  "original_dataset_used": false,
+  "tests": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "command": "python -m pytest -q",
+    "scope": [
+      "original notebook checksum",
+      "baseline and SE model types vs notebook code",
+      "strict notebook state_dict compatibility",
+      "original train/validate numerical parity",
+      "original augmentation parity",
+      "baseline and SE same training conditions",
+      "CSV leakage rejection",
+      "selective archive extraction without split mutation",
+      "missing original CSV rejection",
+      "synthetic SE train and validation",
+      "resume vs continuous training exact CPU comparison",
+      "inference probabilities",
+      "test evaluation locked by default",
+      "FastAPI health / prediction / invalid / oversized uploads",
+      "mocked ClearML metrics and failure lifecycle",
+      "Drive download mocked: cache reuse, separate files for different links, invalid file cleanup, missing source explanation",
+      "FastAPI startup with mocked Drive download as well as local weights",
+      "Saved Validation/Test evaluation logging in ClearML: mocked metrics, tables, matrix, weight and report uploads, failure cleanup"
+    ],
+    "validation_note": "Full run: 20 passed, 1 failed due to comparison of different inference URLs. Test corrected to compare training conditions; all five affected tracking/condition checks then passed."
+  },
+  "syntax": "compileall passed for src, service, tests; AST passed for both new notebooks",
+  "notebooks": "nbformat validation passed for both new notebooks; original left byte-for-byte unchanged",
+  "compose": "docker compose config --quiet passed",
+  "cli": "train and predict --help passed after Drive change; evaluate and prepare_data unchanged from initial checks.",
+  "environment": {
+    "python": "3.12.7",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "pandas": "2.2.2",
+    "numpy": "1.26.4",
+    "sklearn": "1.5.1",
+    "pillow": "10.4.0",
+    "device": "CPU"
+  },
+  "limitations": [
+    "No Colab GPU run was performed.",
+    "No live ClearML or Kaggle request was performed; requires user credentials.",
+    "Original split CSV and trained weight files were not present locally and are loaded from existing Google Drive paths.",
+    "Historical metric equivalence requires actual Colab retraining and compatible environments.",
+    "Google Drive download tested with simulated downloads only; user Drive link not supplied.",
+    "Docker training with NVIDIA GPU was not tested; only the CPU inference container was built and run."
+  ],
+  "warnings": [
+    "FastAPI TestClient dependency emits a deprecation warning about httpx; assertions pass."
+  ],
+  "supported_models": [
+    "baseline_resnet18",
+    "se_resnet18"
+  ],
+  "docker_inference": {
+    "date": "2026-12-09",
+    "built_and_started": true,
+    "health": {
+      "status": "ready"
+    },
+    "docker_http_response": {
+      "label": 0,
+      "class_id": "c0",
+      "class_name": "Safe driving",
+      "confidence": 0.826464056968689,
+      "probabilities": [
+        0.826464056968689,
+        0.003806731663644314,
+        0.010270161554217339,
+        0.003618452697992325,
+        0.020548060536384583,
+        0.07025978714227676,
+        0.002554778242483735,
+        0.001770036411471665,
+        0.009547801688313484,
+        0.05116010084748268
+      ]
+    },
+    "same_prepared_tensor_max_probability_difference": 5.960464477539062e-07,
+    "environments": {
+      "host": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "pillow": "10.4.0",
+        "jpeg": "9.0",
+        "decoded_sha256": "6d8f733ad30c6588984d35e9361e95f563c5d54be86ee3e5559de6062c46af02",
+        "tensor_sha256": "c2e0b1fa12ad6d624bdff972e0829091ba41621c06219c5306ec6e19a45e0a93",
+        "prediction": {
+          "label": 0,
+          "class_id": "c0",
+          "class_name": "Safe driving",
+          "confidence": 0.8293524384498596,
+          "probabilities": [
+            0.8293524384498596,
+            0.0038137820083647966,
+            0.010755672119557858,
+            0.003669413737952709,
+            0.019833210855722427,
+            0.068634532392025,
+            0.002629545284435153,
+            0.0017731845146045089,
+            0.009511537849903107,
+            0.050026629120111465
+          ]
+        }
+      },
+      "docker": {
+        "torch": "2.5.1",
+        "torchvision": "0.20.1",
+        "pillow": "12.3.0",
+        "jpeg": "6.2",
+        "decoded_sha256": "8b31e98ab8d7239d74d1116246caad383ffc7fab4ff2f961b9604dd32d28ad12",
+        "tensor_sha256": "fae3c479a20c1856e5b0b650768c8cb4c690aab5ce5fe8dbab6ae3adea0ccd6c",
+        "prediction": {
+          "label": 0,
+          "class_id": "c0",
+          "class_name": "Safe driving",
+          "confidence": 0.826464056968689,
+          "probabilities": [
+            0.826464056968689,
+            0.003806731663644314,
+            0.010270161554217339,
+            0.003618452697992325,
+            0.020548060536384583,
+            0.07025978714227676,
+            0.002554778242483735,
+            0.001770036411471665,
+            0.009547801688313484,
+            0.05116010084748268
+          ]
+        }
+      }
+    },
+    "conclusion": "Docker inference succeeds. JPEG decoders produce different pixels on host and container. Identical prepared input produces matching network probabilities within 1e-5."
+  },
+  "clearml_evaluation": "Implemented automatic logging from evaluate.py when enabled, and manual upload of saved results without reevaluation. Live evaluation upload requires a Colab run with user credentials."
+}

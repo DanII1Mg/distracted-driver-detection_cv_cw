@@ -1,0 +1,26 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    gpus: all
+    shm_size: '2gb'
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/data
+      - ./splits:/project/splits:ro
+      - ./weights:/project/weights
+      - ./results:/project/results
+  inference:
+    build:
+      context: .
+      dockerfile: Dockerfile.inference
+    ports:
+      - '127.0.0.1:8000:8000'
+    environment:
+      MODEL_CONFIG: /app/configs/se_resnet18.yaml
+      MODEL_DEVICE: cpu
+    volumes:
+      - ./weights:/app/weights

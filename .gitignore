@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+*.pt
+*.pth
+data/
+weights/*
+!weights/README.md
+results/*
+!results/README.md
+splits/*.csv
+*.egg-info/
+
+.DS_Store
