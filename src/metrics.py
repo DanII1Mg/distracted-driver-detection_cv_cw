@@ -1,3 +1,4 @@
+"""	На основе предсказаний считает Accuracy и F1-macro, сохраняет отчёты по классам и водителям, строит матрицу ошибок."""
 import json
 from pathlib import Path
 import numpy as np

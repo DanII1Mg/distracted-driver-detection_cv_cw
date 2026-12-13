@@ -1,3 +1,4 @@
+'''	DriverDataset по индексу берёт одну строку CSV, открывает фото и возвращает пару изображение и числовая метка.'''
 from PIL import Image
 from torch.utils.data import Dataset
 

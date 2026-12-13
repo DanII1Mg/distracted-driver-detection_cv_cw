@@ -1,3 +1,5 @@
+"""Показывает примеры предсказаний."""
+
 import matplotlib.pyplot as plt
 from PIL import Image
 from .constants import SEED

@@ -1,3 +1,5 @@
+"""	Выполняет одну эпоху. Здесь находятся model(images), вычисление ошибки, loss.backward() и optimizer.step(). 
+Здесь же проходят валидация и получение предсказаний."""
 import torch
 import numpy as np
 from tqdm.auto import tqdm

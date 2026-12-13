@@ -1,4 +1,4 @@
-"""ASGI app: load weights once at startup, never download ImageNet weights."""
+"""Приложение FastAPI. Загружает модель при старте, принимает фотографии и возвращает предсказания."""
 import io
 import os
 import warnings

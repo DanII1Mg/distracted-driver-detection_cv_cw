@@ -1,3 +1,5 @@
+"""	Загружает веса и выдаёт предсказание для одной фотографии. Его используют и терминал, и FastAPI."""
+
 import argparse
 import json
 import hashlib

@@ -1,4 +1,4 @@
-"""Read existing CSVs only. Test metadata are used solely for leakage checks."""
+"""Читает train.csv, val.csv и test.csv, строит пути к JPEG и проверяет, что водители и кадры не пересекаются между выборками."""
 import hashlib
 from itertools import combinations
 from pathlib import Path

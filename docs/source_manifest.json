@@ -1,4 +1,5 @@
 {
+  "_comment": "Здесь хранится SHA-256 исходного ноутбука. Тест сверяет его, чтобы проверить, что содержимое ноутбука сохранилось при переносе.",
   "source_path": "/Users/daniilshaposhnik/Downloads/main_resnet18_experiments.ipynb",
   "requested_path": "/mnt/data/main_resnet18_experiments.ipynb",
   "sha256": "ce7ff468d2940250df7f259adb90d1ed765966a2edf53d4c41f7e55484d64680",

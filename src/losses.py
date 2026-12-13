@@ -1,4 +1,4 @@
-"""Both baseline and SE use the original CrossEntropyLoss."""
+"""Создаёт CrossEntropyLoss, которой пользуются обе модели."""
 import torch.nn as nn
 
 

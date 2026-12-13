@@ -1,4 +1,5 @@
-"""One training implementation for Colab and Docker; selects by validation F1 only."""
+"""	Управляет всем обучением: собирает модель, данные и AdamW, 
+запускает эпохи, сохраняет лучшие веса по Validation F1-macro."""
 import argparse
 import copy
 import json

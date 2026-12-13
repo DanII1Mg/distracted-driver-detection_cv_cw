@@ -1,3 +1,4 @@
+"""	Загружает готовые веса и оценивает их на Validation или Test."""
 import argparse
 import json
 from datetime import datetime, timezone

@@ -1,4 +1,4 @@
-"""Restore images without modifying saved driver splits or extracting Kaggle test."""
+"""	По CSV определяет, какие фотографии нужны, и при необходимости восстанавливает их из архива Kaggle."""
 import argparse
 import shutil
 import subprocess
