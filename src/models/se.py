@@ -13,10 +13,10 @@ class SEBlock(nn.Module):
         self.avg_pool = nn.AdaptiveAvgPool2d(1)
 
         self.fc = nn.Sequential(
-            nn.Linear(channels, hidden),  # C → hidden
+            nn.Linear(channels, hidden), 
             nn.ReLU(inplace=True),
-            nn.Linear(hidden, channels),  # hidden → C
-            nn.Sigmoid(),  # Каждый коэффициент приводится к диапазону от 0 до 1.
+            nn.Linear(hidden, channels),  
+            nn.Sigmoid(),  
         )
 
     def forward(self, x):
@@ -34,5 +34,5 @@ class SEBlock(nn.Module):
         # Возвращаем две оси размера 1. [B, C] → [B, C, 1, 1].
         channel_weights = channel_weights[:, :, None, None]
 
-        # Используем исходный x с длинной стрелки. Форма выхода [B, C, H, W].
+        #  Форма выхода [B, C, H, W].
         return x * channel_weights

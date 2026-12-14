@@ -1,6 +1,6 @@
 # Distracted Driver Detection
 
-Учебный проект по классификации действий водителя по одному RGB-изображению. Сравниваются ResNet18 с весами ImageNet и ResNet18 с канальным вниманием Squeeze-and-Excitation. Обе модели решают задачу классификации на десять классов State Farm.
+Учебный проект по классификации действий водителя по  RGB-изображениям. Сравниваются ResNet18 с весами ImageNet и ResNet18 с канальным вниманием Squeeze-and-Excitation. Обе модели решают задачу классификации на десять классов State Farm.
 
 | Модель | Accuracy на Validation | F1-macro на Validation | Accuracy на Test | F1-macro на Test |
 |---|---:|---:|---:|---:|

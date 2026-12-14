@@ -9,7 +9,6 @@ class AttentionBasicBlock(nn.Module):
     def __init__(self, original_block, attention):
         super().__init__()
 
-        # Переиспользуем слои исходного блока вместе с их весами.
         self.conv1 = original_block.conv1
         self.bn1 = original_block.bn1
         self.relu = original_block.relu
@@ -17,6 +16,7 @@ class AttentionBasicBlock(nn.Module):
         self.bn2 = original_block.bn2
         self.downsample = original_block.downsample
         self.attention = attention
+
 
     def forward(self, x):
         # Если форма меняется, приводим обходную ветку к форме основной.
@@ -38,8 +38,6 @@ class AttentionBasicBlock(nn.Module):
 
 
 def create_model(model_type, reduction=16, pretrained=True):
-    # Обе версии начинаются с обычной ResNet18.
-    # При pretrained=True основа получает веса ImageNet.
     weights = ResNet18_Weights.DEFAULT if pretrained else None
     model = resnet18(weights=weights)
     
